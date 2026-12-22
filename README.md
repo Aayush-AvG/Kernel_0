@@ -155,7 +155,7 @@ Kernel0 is a **hackathon-stage prototype**. It focuses on demonstrating a connec
 </p>
 
 <p align="center">
-  <h2>
+  <h4>
     Kernel0 was originally designed with AWS infrastructure and Amazon Bedrock
     at the centre of its cloud and AI architecture. Due to the cost constraints
     of building as students, we temporarily adopted accessible alternatives
