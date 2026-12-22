@@ -1,0 +1,346 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum IncidentStatus {
+  ACTIVE
+  CONTAINED
+  RESOLVED
+}
+
+enum NodeType {
+  JUNCTION
+  SHELTER
+  HOSPITAL
+  ASSEMBLY_POINT
+}
+
+enum RequestStatus {
+  PENDING
+  ASSIGNED
+  EVACUATED
+  CANCELLED
+}
+
+enum AssignmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum GeographyImportStatus {
+  PENDING
+  RUNNING
+  READY
+  DEGRADED
+  FAILED
+}
+
+enum GeographyCacheKind {
+  ROAD_NETWORK
+  FACILITIES
+  GEOCODING
+}
+
+enum FieldReportStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model RoadNode {
+  id         String   @id @default(cuid())
+  incidentId String
+  name       String
+  latitude   Float
+  longitude  Float
+  type       NodeType @default(JUNCTION)
+
+  incident Incident            @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  outgoing RoadEdge[]          @relation("RoadFrom")
+  incoming RoadEdge[]          @relation("RoadTo")
+  requests EvacuationRequest[]
+
+  @@index([incidentId])
+}
+
+model RoadEdge {
+  id             String  @id @default(cuid())
+  incidentId     String
+  fromNodeId     String
+  toNodeId       String
+  distanceMeters Float
+  travelMinutes  Float
+  isClosed       Boolean @default(false)
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  fromNode RoadNode @relation("RoadFrom", fields: [fromNodeId], references: [id], onDelete: Cascade)
+  toNode   RoadNode @relation("RoadTo", fields: [toNodeId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+  @@index([fromNodeId, toNodeId])
+  @@index([toNodeId])
+}
+
+model Incident {
+  id          String         @id @default(cuid())
+  title       String
+  description String?
+  severity    Int            @default(1)
+  status      IncidentStatus @default(ACTIVE)
+
+  countryCode     String?
+  countryName     String?
+  region          String?
+  city            String?
+  centerLatitude  Float?
+  centerLongitude Float?
+  boundsSouth     Float?
+  boundsWest      Float?
+  boundsNorth     Float?
+  boundsEast      Float?
+
+  nodes       RoadNode[]
+  edges       RoadEdge[]
+  shelters    Shelter[]
+  requests    EvacuationRequest[]
+  reports     IncidentReport[]
+  fieldReports FieldReport[]
+  auditEvents AuditEvent[]
+  trackingSessions RouteTrackingSession[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  roadNetworkStatus       GeographyImportStatus @default(PENDING)
+  facilityDiscoveryStatus GeographyImportStatus @default(PENDING)
+  roadNetworkError        String?
+  facilityDiscoveryError  String?
+  geographyUpdatedAt      DateTime?
+}
+
+model GeographicCache {
+  id          String             @id @default(cuid())
+  cacheKey    String             @unique
+  kind        GeographyCacheKind
+  boundsSouth Float?
+  boundsWest  Float?
+  boundsNorth Float?
+  boundsEast  Float?
+  payload     Json
+  fetchedAt   DateTime           @default(now())
+  expiresAt   DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@index([kind, fetchedAt])
+}
+
+model GeographicFacility {
+  id             String   @id @default(cuid())
+  sourceRef      String   @unique
+  osmType        String
+  osmId          String
+  name           String
+  facilityType   String
+  latitude       Float
+  longitude      Float
+  operator       String?
+  mappedCapacity String?
+  tags           Json
+  location       Unsupported("geography(Point, 4326)")?
+  lastSeenAt     DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([latitude, longitude])
+  @@index([facilityType])
+}
+
+model GeographicFacilityCluster {
+  zoom                 Int
+  x                    Int
+  y                    Int
+  latitude             Float
+  longitude            Float
+  totalCount           Int
+  healthcareCount        Int
+  potentialShelterCount Int
+  refreshedAt          DateTime @default(now())
+
+  @@id([zoom, x, y])
+}
+
+model Shelter {
+  id          String  @id @default(cuid())
+  incidentId  String
+  name         String
+  facilityType String   @default("Shelter")
+  latitude     Float
+  longitude    Float
+  capacity     Int
+  occupied    Int     @default(0)
+  isAvailable Boolean @default(true)
+
+  source     String  @default("MANUAL")
+  sourceRef  String?
+  isVerified Boolean @default(true)
+
+  incident    Incident     @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+
+  @@unique([incidentId, source, sourceRef])
+  @@index([incidentId])
+}
+
+model EvacuationRequest {
+  id           String        @id @default(cuid())
+  incidentId   String
+  originNodeId String
+  people       Int
+  priority     Int           @default(1)
+  status       RequestStatus @default(PENDING)
+
+  incident    Incident     @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  originNode  RoadNode     @relation(fields: [originNodeId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+
+  @@index([incidentId])
+  @@index([originNodeId])
+}
+
+model Assignment {
+  id        String           @id @default(cuid())
+  requestId String
+  shelterId String
+  people    Int
+  route     Json
+  status    AssignmentStatus @default(ACTIVE)
+
+  request EvacuationRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  shelter Shelter           @relation(fields: [shelterId], references: [id], onDelete: Cascade)
+  trackingSessions RouteTrackingSession[]
+
+  @@index([requestId])
+  @@index([shelterId])
+}
+
+model IncidentReport {
+  id            String   @id @default(cuid())
+  incidentId    String
+  filename      String
+  extractedText String?
+  storageKey    String?
+  contentType   String?
+  sizeBytes     Int?
+  reviewed      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+}
+
+model AuditEvent {
+  id         String   @id @default(cuid())
+  incidentId String
+  action     String
+  summary    String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId, createdAt])
+}
+
+
+model FieldReport {
+  id              String            @id @default(cuid())
+  incidentId      String?
+  title           String
+  reportType      String
+  description     String
+  reporterName    String?
+  reporterContact String?
+  locationText    String
+  countryCode     String?
+  countryName     String?
+  region          String?
+  city            String?
+  latitude        Float
+  longitude       Float
+  severity        Int               @default(3)
+  status          FieldReportStatus @default(PENDING)
+  reviewNotes     String?
+  reviewedAt      DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  incident Incident?          @relation(fields: [incidentId], references: [id], onDelete: SetNull)
+  events   FieldReportEvent[]
+
+  @@index([status, createdAt])
+  @@index([incidentId])
+  @@index([latitude, longitude])
+}
+
+model FieldReportEvent {
+  id        String   @id @default(cuid())
+  reportId  String
+  action    String
+  summary   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  report FieldReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId, createdAt])
+}
+
+
+model RouteTrackingSession {
+  id             String   @id @default(cuid())
+  incidentId     String
+  assignmentId   String
+  tokenHash      String   @unique
+  status         String   @default("ACTIVE")
+  expiresAt      DateTime
+  lastLatitude   Float?
+  lastLongitude  Float?
+  accuracyMeters Float?
+  lastSeenAt     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  incident   Incident   @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId, status])
+  @@index([assignmentId, status])
+  @@index([expiresAt])
+}
+
+model FacilityUpdateSuggestion {
+  id                       String   @id @default(cuid())
+  sourceRef                String
+  facilityName             String
+  suggestedCapacity        Int?
+  suggestedOpeningHours    String?
+  suggestedPhone           String?
+  suggestedStatus          String?
+  notes                    String
+  contributorName          String?
+  status                   String   @default("PENDING")
+  reviewNote               String?
+  reviewedAt               DateTime?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@index([sourceRef, status, createdAt])
+  @@index([status, createdAt])
+}

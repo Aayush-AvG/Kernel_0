@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+.output/
+.vercel/
+.turbo/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.eslintcache
+*.log
+.DS_Store
+
