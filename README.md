@@ -100,16 +100,53 @@ npm run db:migrate
 npm run dev
 ```
 
-Open `http://localhost:3000`. Keep `.env` private and out of Git.
+Open [http://localhost:3000](http://localhost:3000).
 
-## A few honest limits
+## Deploy to Vercel
 
-Kernel0 is a **hackathon prototype**, not a certified emergency-services system. Global facility coverage is still incomplete and depends on the available geographic data and providers. An OpenStreetMap marker is a possible facility, not proof that it is open, safe or ready to receive people. Routes can miss live hazards or closures. Gemini guidance is advisory and must not replace local emergency-service instructions or operator judgement.
+1. Push the repository to GitHub and import it into Vercel.
+2. Configure the environment variables in the Vercel project settings for the environments you intend to use.
+3. Set the build command to:
 
-OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and is available under the ODbL. Provider availability, quotas and terms apply to the external geographic and AI services.
+   ```bash
+   npm run db:generate && npm run build
+   ```
+
+4. Apply database migrations through a controlled deployment step using `DIRECT_URL`; do not reset the production database.
+5. Set `GEMINI_MODEL=gemini-helium` and confirm that the selected model is available to the configured Gemini API project.
+6. Configure Neon Object Storage credentials if original incident-document downloads are required.
+7. After deployment, replace the `YOUR-VERCEL-PROJECT` placeholder in the live-demo badge at the top of this README.
+
+Keep database credentials, Gemini keys, storage secrets and review keys server-side. Only intentionally public configuration, such as `NEXT_PUBLIC_MAP_TILE_URL`, should use a `NEXT_PUBLIC_` prefix.
+
+## Quality checks
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## Scope & limitations
+
+Kernel0 is a **hackathon-stage prototype**. It focuses on demonstrating a connected incident-to-evacuation workflow, not claiming complete global emergency coverage.
+
+- Global facility coverage is incomplete and depends on OSM tagging, regional query availability, cached/indexed records and viewport discovery.
+- A map marker represents a mapped candidate unless an authorised operator has verified it. A candidate may be closed, inaccessible, full, unsafe or incorrectly tagged.
+- Shelter capacity and operating status must be confirmed by responsible personnel.
+- Route previews may not reflect live hazards, road closures, access restrictions or field conditions.
+- Gemini can produce incomplete, misleading or incorrect output. Operators must verify the advice and follow local emergency-service instructions.
+- Free-tier AI and public geographic endpoints may be throttled or temporarily unavailable.
+- The prototype has not been certified, safety-assessed or approved for operational emergency deployment.
+
+## Safety note
+
+**Never rely on Kernel0 as the sole source of emergency instructions.** Follow local emergency services, official alerts and authorised response personnel. Do not direct people to an unverified map marker or assume that an AI-generated route is safe.
 
 ---
 
 <div align="center">
-  <sub>Built as a hackathon prototype with a small budget, a big problem in mind, and plenty still to improve.</sub>
+  <strong>KERNEL0</strong><br />
+  <sub>Better-connected information for better-informed response coordination.</sub><br /><br />
+  <sub>Built as a hackathon prototype · © Project contributors</sub>
 </div>
