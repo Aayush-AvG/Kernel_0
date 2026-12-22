@@ -167,8 +167,6 @@ OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.
   </a>
 </p>
 
-<p align="center">
-  <sub>Built with purpose. Designed for coordinated response. Always evolving.</sub>
-</p>
+
 
 
