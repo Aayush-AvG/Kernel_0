@@ -139,14 +139,58 @@ Kernel0 is a **hackathon-stage prototype**. It focuses on demonstrating a connec
 - Free-tier AI and public geographic endpoints may be throttled or temporarily unavailable.
 - The prototype has not been certified, safety-assessed or approved for operational emergency deployment.
 
-## Safety note
-
-**Never rely on Kernel0 as the sole source of emergency instructions.** Follow local emergency services, official alerts and authorised response personnel. Do not direct people to an unverified map marker or assume that an AI-generated route is safe.
 
 ---
 
-<div align="center">
-  <strong>KERNEL0</strong><br />
-  <sub>Better-connected information for better-informed response coordination.</sub><br /><br />
-  <sub>Built as a hackathon prototype · © Project contributors</sub>
-</div>
+<h2 align="center">☁️ Cloud & AI Ecosystem</h2>
+
+<p align="center">
+  <a href="https://aws.amazon.com/">
+    <img src="https://skillicons.dev/icons?i=aws" height="58" alt="Amazon Web Services" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://aws.amazon.com/bedrock/">
+    <img src="https://img.shields.io/badge/Amazon%20Bedrock-Foundation%20Models-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" height="28" alt="Amazon Bedrock" />
+  </a>
+</p>
+
+<p align="center">
+  <h2>
+    Kernel0 was originally designed with AWS infrastructure and Amazon Bedrock
+    at the centre of its cloud and AI architecture. Due to the cost constraints
+    of building as students, we temporarily adopted accessible alternatives
+    for the working prototype. AWS remains the ecosystem we aspire to build
+    and scale with.
+  </sub>
+</p>
+
+<h2 align="center">⚙️ Technologies Used in the Current Build</h2>
+
+<p align="center">
+  <a href="https://nextjs.org/"><img src="https://skillicons.dev/icons?i=nextjs" height="45" alt="Next.js" /></a>
+  <a href="https://react.dev/"><img src="https://skillicons.dev/icons?i=react" height="45" alt="React" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://skillicons.dev/icons?i=ts" height="45" alt="TypeScript" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://skillicons.dev/icons?i=tailwind" height="45" alt="Tailwind CSS" /></a>
+  <a href="https://www.prisma.io/"><img src="https://skillicons.dev/icons?i=prisma" height="45" alt="Prisma" /></a>
+  <a href="https://www.postgresql.org/"><img src="https://skillicons.dev/icons?i=postgres" height="45" alt="PostgreSQL" /></a>
+  <a href="https://nodejs.org/"><img src="https://skillicons.dev/icons?i=nodejs" height="45" alt="Node.js" /></a>
+</p>
+
+<p align="center">
+  <a href="https://neon.tech/">
+    <img src="https://img.shields.io/badge/Neon-Object%20Storage-00E599?style=for-the-badge&logo=neon&logoColor=black" alt="Neon Object Storage" />
+  </a>
+  <a href="https://ai.google.dev/">
+  </a>
+  <a href="https://leafletjs.com/">
+    <img src="https://img.shields.io/badge/Leaflet-Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
+  </a>
+  <a href="https://www.openstreetmap.org/">
+    <img src="https://img.shields.io/badge/OpenStreetMap-Geospatial-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OpenStreetMap" />
+  </a>
+  <a href="https://playwright.dev/">
+    <img src="https://img.shields.io/badge/Playwright-E2E%20Testing-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+  </a>
+</p>
+
+
