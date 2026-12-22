@@ -113,30 +113,41 @@ OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.
 
 ---
 
-<h2 align="center">⚙️ Built With</h2>
+
+---
+
+<h2 align="center">☁️ Cloud & AI Ecosystem</h2>
 
 <p align="center">
-  <a href="https://nextjs.org/">
-    <img src="https://skillicons.dev/icons?i=nextjs" height="48" alt="Next.js" />
+  <a href="https://aws.amazon.com/">
+    <img src="https://skillicons.dev/icons?i=aws" height="58" alt="Amazon Web Services" />
   </a>
-  <a href="https://react.dev/">
-    <img src="https://skillicons.dev/icons?i=react" height="48" alt="React" />
+  &nbsp;&nbsp;
+  <a href="https://aws.amazon.com/bedrock/">
+    <img src="https://img.shields.io/badge/Amazon%20Bedrock-Foundation%20Models-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" height="28" alt="Amazon Bedrock" />
   </a>
-  <a href="https://www.typescriptlang.org/">
-    <img src="https://skillicons.dev/icons?i=ts" height="48" alt="TypeScript" />
-  </a>
-  <a href="https://tailwindcss.com/">
-    <img src="https://skillicons.dev/icons?i=tailwind" height="48" alt="Tailwind CSS" />
-  </a>
-  <a href="https://www.prisma.io/">
-    <img src="https://skillicons.dev/icons?i=prisma" height="48" alt="Prisma" />
-  </a>
-  <a href="https://www.postgresql.org/">
-    <img src="https://skillicons.dev/icons?i=postgres" height="48" alt="PostgreSQL" />
-  </a>
-  <a href="https://nodejs.org/">
-    <img src="https://skillicons.dev/icons?i=nodejs" height="48" alt="Node.js" />
-  </a>
+</p>
+
+<p align="center">
+  <sub>
+    Kernel0 was originally designed with AWS infrastructure and Amazon Bedrock
+    at the centre of its cloud and AI architecture. Due to the cost constraints
+    of building as students, we temporarily adopted accessible alternatives
+    for the working prototype. AWS remains the ecosystem we aspire to build
+    and scale with.
+  </sub>
+</p>
+
+<h2 align="center">⚙️ Technologies Used in the Current Build</h2>
+
+<p align="center">
+  <a href="https://nextjs.org/"><img src="https://skillicons.dev/icons?i=nextjs" height="45" alt="Next.js" /></a>
+  <a href="https://react.dev/"><img src="https://skillicons.dev/icons?i=react" height="45" alt="React" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://skillicons.dev/icons?i=ts" height="45" alt="TypeScript" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://skillicons.dev/icons?i=tailwind" height="45" alt="Tailwind CSS" /></a>
+  <a href="https://www.prisma.io/"><img src="https://skillicons.dev/icons?i=prisma" height="45" alt="Prisma" /></a>
+  <a href="https://www.postgresql.org/"><img src="https://skillicons.dev/icons?i=postgres" height="45" alt="PostgreSQL" /></a>
+  <a href="https://nodejs.org/"><img src="https://skillicons.dev/icons?i=nodejs" height="45" alt="Node.js" /></a>
 </p>
 
 <p align="center">
@@ -158,6 +169,7 @@ OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.
 </p>
 
 <p align="center">
-  <sub>Built with purpose. Powered by open technologies. Designed for coordinated response.</sub>
+  <sub>Built with purpose. Designed for coordinated response. Always evolving.</sub>
 </p>
+
 
