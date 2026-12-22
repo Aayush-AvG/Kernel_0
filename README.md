@@ -110,6 +110,54 @@ OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.
 
 ---
 
-<div align="center">
-  <sub>Built as a hackathon prototype with a small budget, a big problem in mind, and plenty still to improve.</sub>
-</div>
+
+---
+
+<h2 align="center">⚙️ Built With</h2>
+
+<p align="center">
+  <a href="https://nextjs.org/">
+    <img src="https://skillicons.dev/icons?i=nextjs" height="48" alt="Next.js" />
+  </a>
+  <a href="https://react.dev/">
+    <img src="https://skillicons.dev/icons?i=react" height="48" alt="React" />
+  </a>
+  <a href="https://www.typescriptlang.org/">
+    <img src="https://skillicons.dev/icons?i=ts" height="48" alt="TypeScript" />
+  </a>
+  <a href="https://tailwindcss.com/">
+    <img src="https://skillicons.dev/icons?i=tailwind" height="48" alt="Tailwind CSS" />
+  </a>
+  <a href="https://www.prisma.io/">
+    <img src="https://skillicons.dev/icons?i=prisma" height="48" alt="Prisma" />
+  </a>
+  <a href="https://www.postgresql.org/">
+    <img src="https://skillicons.dev/icons?i=postgres" height="48" alt="PostgreSQL" />
+  </a>
+  <a href="https://nodejs.org/">
+    <img src="https://skillicons.dev/icons?i=nodejs" height="48" alt="Node.js" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://neon.tech/">
+    <img src="https://img.shields.io/badge/Neon-Object%20Storage-00E599?style=for-the-badge&logo=neon&logoColor=black" alt="Neon Object Storage" />
+  </a>
+  <a href="https://ai.google.dev/">
+    <img src="https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+  </a>
+  <a href="https://leafletjs.com/">
+    <img src="https://img.shields.io/badge/Leaflet-Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
+  </a>
+  <a href="https://www.openstreetmap.org/">
+    <img src="https://img.shields.io/badge/OpenStreetMap-Geospatial-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OpenStreetMap" />
+  </a>
+  <a href="https://playwright.dev/">
+    <img src="https://img.shields.io/badge/Playwright-E2E%20Testing-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Built with purpose. Powered by open technologies. Designed for coordinated response.</sub>
+</p>
+
