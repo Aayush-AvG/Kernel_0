@@ -129,7 +129,7 @@ OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.
 </p>
 
 <p align="center">
-  <sub>
+  <h3 >
     Kernel0 was originally designed with AWS infrastructure and Amazon Bedrock
     at the centre of its cloud and AI architecture. Due to the cost constraints
     of building as students, we temporarily adopted accessible alternatives
@@ -155,7 +155,6 @@ OpenStreetMap data is © [OpenStreetMap contributors](https://www.openstreetmap.
     <img src="https://img.shields.io/badge/Neon-Object%20Storage-00E599?style=for-the-badge&logo=neon&logoColor=black" alt="Neon Object Storage" />
   </a>
   <a href="https://ai.google.dev/">
-    <img src="https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
   </a>
   <a href="https://leafletjs.com/">
     <img src="https://img.shields.io/badge/Leaflet-Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
