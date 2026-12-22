@@ -1,4 +1,5 @@
 import AppShell from "@/components/app-shell";
+import DoomsdayArrival from "@/components/brand/doomsday-arrival";
 import IncidentRegistry from "@/components/incidents/incident-registry";
 import { prisma } from "@/lib/prisma";
 import { connection } from "next/server";
@@ -25,11 +26,19 @@ export default async function HomePage() {
       centerLongitude: true,
       createdAt: true,
       updatedAt: true,
-      _count: { select: { requests: true, shelters: true, reports: true, fieldReports: true } },
+      _count: {
+        select: {
+          requests: true,
+          shelters: true,
+          reports: true,
+          fieldReports: true,
+        },
+      },
     },
   });
 
   const ids = records.map((item) => item.id);
+
   const totals = ids.length
     ? await prisma.evacuationRequest.groupBy({
         by: ["incidentId"],
@@ -37,7 +46,10 @@ export default async function HomePage() {
         _sum: { people: true },
       })
     : [];
-  const peopleByIncident = new Map(totals.map((item) => [item.incidentId, item._sum.people ?? 0]));
+
+  const peopleByIncident = new Map(
+    totals.map((item) => [item.incidentId, item._sum.people ?? 0]),
+  );
 
   const incidents = records.map((incident) => ({
     id: incident.id,
@@ -62,8 +74,12 @@ export default async function HomePage() {
   }));
 
   return (
-    <AppShell>
-      <div className="k0-page"><IncidentRegistry incidents={incidents} /></div>
-    </AppShell>
+    <DoomsdayArrival>
+      <AppShell>
+        <div className="k0-page">
+          <IncidentRegistry incidents={incidents} />
+        </div>
+      </AppShell>
+    </DoomsdayArrival>
   );
 }

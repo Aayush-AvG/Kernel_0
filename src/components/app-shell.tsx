@@ -180,7 +180,7 @@ function AppShellContent({
     ];
 
     const nextGroups: NavigationGroup[] = [
-      { label: "GENERAL", items: globalItems },
+      { label: "", items: globalItems },
     ];
 
     // Incident-specific tools are revealed only when the current route
